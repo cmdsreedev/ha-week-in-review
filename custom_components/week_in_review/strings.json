@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Week in Review",
+        "description": "Choose the weekly history summary settings.",
+        "data": {
+          "scan_interval": "Refresh interval (hours)",
+          "min_changes": "Minimum changes to count an entity as changed",
+          "exclude_domains": "Domains to exclude from history analysis"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Only one Week in Review instance is supported."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Week in Review options",
+        "data": {
+          "scan_interval": "Refresh interval (hours)",
+          "min_changes": "Minimum changes to count an entity as changed",
+          "exclude_domains": "Domains to exclude from history analysis"
+        }
+      }
+    }
+  }
+}
