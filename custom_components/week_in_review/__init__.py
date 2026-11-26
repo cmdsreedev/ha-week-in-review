@@ -39,11 +39,22 @@ async def async_setup_entry(hass: HomeAssistant, entry) -> bool:
         # Bound recorder work for unusually large instances; deterministic ordering
         # makes the same subset eligible on every refresh.
         entity_ids = sorted(eligible_ids)[:5000]
-        recorder = get_instance(hass)
-        states_by_entity = await recorder.async_add_executor_job(
-            history.get_significant_states, hass, start, end, entity_ids,
-            None, True, False, True, True
-        )
+        if entity_ids:
+            recorder = get_instance(hass)
+            states_by_entity = await recorder.async_add_executor_job(
+                history.get_significant_states,
+                hass,
+                start,
+                end,
+                entity_ids,
+                None,
+                True,
+                False,
+                True,
+                True,
+            )
+        else:
+            states_by_entity = {}
         counts = {entity_id: max(0, len(states) - 1) for entity_id, states in states_by_entity.items()}
         counts = {entity_id: count for entity_id, count in counts.items() if count}
         qualified = {entity_id: count for entity_id, count in counts.items() if count >= min_changes}
@@ -61,6 +72,7 @@ async def async_setup_entry(hass: HomeAssistant, entry) -> bool:
     coordinator = DataUpdateCoordinator(
         hass,
         _LOGGER,
+        config_entry=entry,
         name=DOMAIN,
         update_interval=timedelta(hours=scan_hours),
         update_method=async_update_data,
